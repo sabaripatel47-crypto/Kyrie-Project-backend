@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.Cs2ShopMapper">
+
+    <resultMap type="Cs2Shop" id="Cs2ShopResult">
+        <id     property="id"         column="id" />
+        <result property="name"       column="name" />
+        <result property="logo"       column="logo" />
+        <result property="createTime" column="created_at" />
+    </resultMap>
+
+    <sql id="selectCs2ShopVo">
+        select id, name, logo, created_at from shops
+    </sql>
+
+    <select id="selectCs2ShopById" parameterType="Long" resultMap="Cs2ShopResult">
+        <include refid="selectCs2ShopVo" />
+        where id = #{id}
+    </select>
+
+    <select id="selectCs2ShopList" parameterType="Cs2Shop" resultMap="Cs2ShopResult">
+        <include refid="selectCs2ShopVo" />
+        <where>
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+        </where>
+        order by id desc
+    </select>
+
+</mapper>
